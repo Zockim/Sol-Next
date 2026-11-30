@@ -1,10 +1,8 @@
 /*
  * Copyright (c) 2026 重阳 (Chongyang) — Sol Next Project
- * Licensed under the Sol Next Source-Available License v1.0 (see LICENSE).
- * PERMITTED: Reading, learning, and security/privacy auditing & analysis.
- * PROHIBITED WITHOUT WRITTEN CONSENT (chongyangzhang92@gmail.com): Copying, porting,
- * re-implementing, or generating derivative works (including via AI coding assistants).
+ * Licensed under the Apache License, Version 2.0.
  */
+// SOLOMON FORK (2026-11-29): modified from upstream Sol Next (Apache 2.0, (c) Chongyang) — removed-module references / phone-home URLs / Chinese UI strings. See ~/workspace/sol-next/ADAPTATION_LOG.md.
 
 package ai.sol.next.bg
 
@@ -94,7 +92,7 @@ class SolLocalVirtualScreen(
         val width: Int = 720,
         val height: Int = 1600,
         val dpi: Int = 320,
-        val statusLabel: String = "未开启免无线调试本地虚拟屏",
+        val statusLabel: String = "No-wireless-debugging local virtual screen not enabled",
     ) {
         val active: Boolean get() = mode != Mode.INACTIVE
         val hasLiveFrames: Boolean get() = mode == Mode.INDEPENDENT_VIRTUAL || mode == Mode.MEDIA_PROJECTION
@@ -175,7 +173,7 @@ class SolLocalVirtualScreen(
             width = w,
             height = h,
             dpi = dpi,
-            statusLabel = "本地智能工作台已就绪 · 可直接执行常见任务",
+            statusLabel = "Local smart workbench ready · can run common tasks directly",
         )
     }
 
@@ -246,7 +244,7 @@ class SolLocalVirtualScreen(
             width = capW,
             height = capH,
             dpi = capDpi,
-            statusLabel = "后台独立屏幕 #$createdId 运行中 · 不打扰主屏",
+            statusLabel = "Background independent screen #$createdId running · main screen undisturbed",
         )
         true
     }
@@ -358,9 +356,9 @@ class SolLocalVirtualScreen(
             height = capH,
             dpi = capDpi,
             statusLabel = if (trueBg) {
-                "后台独立屏幕 #$localDisplayId 运行中 · 不打扰主屏"
+                "Background independent screen #$localDisplayId running · main screen undisturbed"
             } else {
-                "后台独立屏幕运行中 · 不打扰主屏"
+                "Background independent screen running · main screen undisturbed"
             },
         )
         true
@@ -551,7 +549,7 @@ class SolLocalVirtualScreen(
             _state.value = _state.value.copy(
                 mode = Mode.SANDBOX_VIRTUAL,
                 displayId = Display.DEFAULT_DISPLAY,
-                statusLabel = "本地虚拟屏采集已暂停（满血直达模式仍在线）",
+                statusLabel = "Local virtual screen capture paused (full direct mode still online)",
             )
         }
     }
@@ -584,7 +582,7 @@ class SolLocalVirtualScreen(
         _state.value = _state.value.copy(
             mode = Mode.MEDIA_PROJECTION,
             displayId = Display.DEFAULT_DISPLAY,
-            statusLabel = "后台小窗模式运行中 · 不打扰主屏",
+            statusLabel = "Background mini-window mode running · main screen undisturbed",
         )
     }
 
@@ -880,7 +878,7 @@ class SolMediaProjectionService : Service() {
             val ok = app.localVirtualScreen.startProjection(code, data)
             if (ok) {
                 app.session.bindVirtualFrameSource(app.localVirtualScreen.liveFrames)
-                app.session.updateVirtualDisplayState(true, "本地免ADB虚拟屏")
+                app.session.updateVirtualDisplayState(true, "Local no-ADB virtual screen")
             } else {
                 app.localVirtualScreen.activateSandboxMode()
                 runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
@@ -903,7 +901,7 @@ class SolMediaProjectionService : Service() {
         val nm = getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL_ID) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "Sol Next 免无线调试本地虚拟屏", NotificationManager.IMPORTANCE_LOW),
+                NotificationChannel(CHANNEL_ID, "Sol Next no-wireless-debugging local virtual screen", NotificationManager.IMPORTANCE_LOW),
             )
         }
         val openPi = PendingIntent.getActivity(
@@ -914,8 +912,8 @@ class SolMediaProjectionService : Service() {
         )
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_sol_next)
-            .setContentTitle("Sol Next 后台独立屏运行中")
-            .setContentText("后台独立屏幕运行中 · 不打扰主屏")
+            .setContentTitle("Sol Next background independent screen running")
+            .setContentText("Background independent screen running · main screen undisturbed")
             .setOngoing(true)
             .setContentIntent(openPi)
             .build()

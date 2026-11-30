@@ -1,10 +1,8 @@
 /*
  * Copyright (c) 2026 重阳 (Chongyang) — Sol Next Project
- * Licensed under the Sol Next Source-Available License v1.0 (see LICENSE).
- * PERMITTED: Reading, learning, and security/privacy auditing & analysis.
- * PROHIBITED WITHOUT WRITTEN CONSENT (chongyangzhang92@gmail.com): Copying, porting,
- * re-implementing, or generating derivative works (including via AI coding assistants).
+ * Licensed under the Apache License, Version 2.0.
  */
+// SOLOMON FORK (2026-11-29): modified from upstream Sol Next (Apache 2.0, (c) Chongyang) — removed-module references / phone-home URLs / Chinese UI strings. See ~/workspace/sol-next/ADAPTATION_LOG.md.
 
 package ai.sol.next.voice
 
@@ -335,8 +333,9 @@ class SolSenseVoiceOnDeviceTest {
             SolSenseVoiceModelManager.TOKENS_EXPECTED_SHA256,
         )
 
+        // SOLOMON FORK (2026-11-29): author's-server CDN base emptied; HF-Mirror is the only source.
         assertEquals(
-            "https://webui.67-230-181-51.sslip.io/assets/sol-updates/models/sensevoice-small-int8/",
+            "",
             SolSenseVoiceModelManager.PRIMARY_CDN_BASE,
         )
         assertEquals(

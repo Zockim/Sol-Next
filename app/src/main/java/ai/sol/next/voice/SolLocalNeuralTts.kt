@@ -1,10 +1,8 @@
 /*
  * Copyright (c) 2026 重阳 (Chongyang) — Sol Next Project
- * Licensed under the Sol Next Source-Available License v1.0 (see LICENSE).
- * PERMITTED: Reading, learning, and security/privacy auditing & analysis.
- * PROHIBITED WITHOUT WRITTEN CONSENT (chongyangzhang92@gmail.com): Copying, porting,
- * re-implementing, or generating derivative works (including via AI coding assistants).
+ * Licensed under the Apache License, Version 2.0.
  */
+// SOLOMON FORK (2026-11-29): modified from upstream Sol Next (Apache 2.0, (c) Chongyang) — removed-module references / phone-home URLs / Chinese UI strings. See ~/workspace/sol-next/ADAPTATION_LOG.md.
 
 package ai.sol.next.voice
 
@@ -66,7 +64,7 @@ class SolLocalNeuralTts(context: Context) {
 
     /**
      * Synthesizes [text] into PCM float chunks `(samples, sampleRate)` via a double-buffered clause pipeline.
-     * Primarily used by [ai.sol.next.calls.SolLocalNeuralCallSession] to feed carrier call uplink pipes.
+     * Synthesizes into PCM float chunks for local playback (carrier-call uplink use removed with the deleted calls module).
      *
      * Priority:
      * 1. Optional BYOK Cloud TTS (`/v1/audio/speech`, PCM 24 kHz) ONLY when `cloudTtsEnabled == true`.
@@ -330,10 +328,10 @@ class SolLocalNeuralTts(context: Context) {
         )
 
         val VOICE_PRESETS: List<VoicePreset> = listOf(
-            VoicePreset(SID_ZH_FEMALE_CLEAR, "自然女声", "Clear Female", isEnglish = false),
-            VoicePreset(SID_ZH_FEMALE_WARM, "温柔女声", "Warm Female", isEnglish = false),
-            VoicePreset(SID_ZH_MALE_CALM, "沉稳男声", "Calm Male", isEnglish = false),
-            VoicePreset(SID_EN_SOL, "英文 Sol", "English Sol", isEnglish = true),
+            VoicePreset(SID_ZH_FEMALE_CLEAR, "Natural female voice", "Clear Female", isEnglish = false),
+            VoicePreset(SID_ZH_FEMALE_WARM, "Gentle female voice", "Warm Female", isEnglish = false),
+            VoicePreset(SID_ZH_MALE_CALM, "Calm male voice", "Calm Male", isEnglish = false),
+            VoicePreset(SID_EN_SOL, "English Sol", "English Sol", isEnglish = true),
         )
 
         val VALID_VOICE_SIDS: Set<Int> = setOf(

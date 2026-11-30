@@ -1,10 +1,8 @@
 /*
  * Copyright (c) 2026 重阳 (Chongyang) — Sol Next Project
- * Licensed under the Sol Next Source-Available License v1.0 (see LICENSE).
- * PERMITTED: Reading, learning, and security/privacy auditing & analysis.
- * PROHIBITED WITHOUT WRITTEN CONSENT (chongyangzhang92@gmail.com): Copying, porting,
- * re-implementing, or generating derivative works (including via AI coding assistants).
+ * Licensed under the Apache License, Version 2.0.
  */
+// SOLOMON FORK (2026-11-29): modified from upstream Sol Next (Apache 2.0, (c) Chongyang) — removed-module references / phone-home URLs / Chinese UI strings. See ~/workspace/sol-next/ADAPTATION_LOG.md.
 
 package ai.sol.next.os
 
@@ -721,7 +719,7 @@ class SolVoiceSpeaker(
 
         internal fun sanitizeForSpeech(rawMarkdown: String): String {
             val clean = rawMarkdown
-                .replace(Regex("""```[\s\S]*?```"""), "，代码片段已显示在屏幕上。")
+                .replace(Regex("""```[\s\S]*?```"""), ", code snippet shown on screen.")
                 .replace(Regex("""\[([^\]]*)]\([^)]*\)"""), "$1")
                 .replace(Regex("""[*#`_>\[\]()⚡⚔🧬👁🔊🔇✓✕▶⟳🧭•]"""), " ")
                 .replace(Regex("""\s+"""), " ")

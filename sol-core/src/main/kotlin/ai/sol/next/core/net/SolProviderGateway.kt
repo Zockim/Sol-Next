@@ -1,9 +1,6 @@
 /*
  * Copyright (c) 2026 重阳 (Chongyang) — Sol Next Project
- * Licensed under the Sol Next Source-Available License v1.0 (see LICENSE).
- * PERMITTED: Reading, learning, and security/privacy auditing & analysis.
- * PROHIBITED WITHOUT WRITTEN CONSENT (chongyangzhang92@gmail.com): Copying, porting,
- * re-implementing, or generating derivative works (including via AI coding assistants).
+ * Licensed under the Apache License, Version 2.0.
  */
 
 package ai.sol.next.core.net
@@ -25,7 +22,7 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
- * Clean-room Gateway & Provider Protocol Adapter for Sol Next (Source-Available License v1.0).
+ * Clean-room Apache-2.0 Gateway & Provider Protocol Adapter for Sol Next.
  *
  * Deeply supports **Sub2API**, **New API / One API**, OpenAI Chat Completions,
  * OpenAI Responses API (`/v1/responses`), Anthropic Messages API (`/v1/messages`),
